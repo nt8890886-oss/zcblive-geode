@@ -1,16 +1,15 @@
 {
-  "geode": "5.11.2",
-  "gd": {
-    "win": "2.2081"
-  },
-  "version": "v1.2.1",
-  "id": "zeozeozeo.zcblive",
-  "name": "ZCB Live",
-  "developer": "zeozeozeo",
-  "description": "A next-generation Geometry Dash clickbot",
-  "issues": {
-    "info": "Report any bugs/suggestions in the Discord server.",
-    "url": "https://discord.gg/BRVVVzxESu"
-  },
-  "tags": ["music", "utility", "cheat"]
+  "geode": "6.1.0",
+  "gd": { "ios": "2.2091", "android": "2.2091" },
+  "id": "vudeptrai.clicklite",
+  "version": "v0.1.0",
+  "name": "Click Lite",
+  "developer": "Vudeptrai",
+  "description": "Small mobile clickbot. Original ZCB Live by zeozeozeo",
+  "resources": { "files": ["resources/*"] },
+  "settings": {
+    "enabled": { "type": "bool", "name": "Click Sounds", "default": true },
+    "volume": { "type": "float", "name": "Volume", "default": 1.0, "min": 0.0, "max": 3.0 },
+    "pitch": { "type": "float", "name": "Pitch Variation", "default": 0.02, "min": 0.0, "max": 0.2 }
+  }
 }
