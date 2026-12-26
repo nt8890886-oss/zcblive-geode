@@ -17,13 +17,17 @@ static void loadSounds() {
     if (loaded) return;
     loaded = true;
     auto system = FMODAudioEngine::sharedEngine()->m_system;
-    std::error_code ec;
-    for (auto& file : std::filesystem::directory_iterator(Mod::get()->getResourcesDir(), ec)) {
-        auto name = utils::string::pathToString(file.path().filename());
+    auto files = utils::file::readDirectory(Mod::get()->getResourcesDir());
+    if (!files) return;
+    for (auto& file : files.unwrap()) {
+        // chi build cho dien thoai nen dung string() la du
+        auto fileName = file.filename();   // co the rong
+        if (!fileName) continue;
+        auto name = fileName->string();
         auto split = name.find('_');
         if (split == std::string::npos) continue;
         FMOD::Sound* sound = nullptr;
-        auto path = utils::string::pathToString(file.path());
+        auto path = file.string();
         if (system->createSound(path.c_str(), FMOD_DEFAULT, nullptr, &sound) == FMOD_OK) {
             g_sounds[name.substr(0, split)].push_back(sound);
         }
